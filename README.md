@@ -68,13 +68,13 @@ flowchart LR
     LLM --> OAI[OpenAI API]
     LLM --> ANT[Anthropic API]
 
-    Q --> METRICS[Metrics engine\navg/p50/p95, tokens, cost, exact match]
+    Q --> METRICS["Metrics engine<br/>avg/p50/p95, tokens, cost, exact match"]
     METRICS --> DB
 
-    subgraph AWS CDK
-      VPC[NetworkStack\nVPC/Subnets] --> RDS[DataStack\nRDS PostgreSQL]
-      VPC --> ECS[ComputeStack\nECS Fargate + ALB]
-      ECS --> CF[FrontendStack\nS3 + CloudFront]
+    subgraph AWS_CDK["AWS CDK (infra)"]
+      VPC["NetworkStack<br/>VPC/Subnets"] --> RDS["DataStack<br/>RDS PostgreSQL"]
+      VPC --> ECS["ComputeStack<br/>ECS Fargate + ALB"]
+      ECS --> CF["FrontendStack<br/>S3 + CloudFront"]
     end
 ```
 
