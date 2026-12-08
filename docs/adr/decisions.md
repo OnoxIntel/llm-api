@@ -1,6 +1,6 @@
-# Architecture & Interview Notes
+# Architecture & Design Decisions
 
-Short decision notes for the LLM Evaluation API.
+Documented decision notes for the LLM Evaluation API (problem, trade-offs, and rationale).
 
 ## 1) Why FastAPI for the API and Django Admin for the admin panel?
 

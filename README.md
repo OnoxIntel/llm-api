@@ -1,8 +1,10 @@
 # LLM Evaluation API
 
-A full-stack platform to **run LLM evaluations, compare models, and inspect quality/latency/cost metrics**.
+A documented solution for a common LLM product problem: **how to evaluate and compare model outputs in a reproducible way** (quality, latency, and cost), instead of relying on ad-hoc scripts or manual checks.
 
-It is built to demonstrate the exact skill mix for an LLM-evaluation product: **FastAPI (data plane) + Django Admin (internal ops panel) + React/TypeScript dashboard + PostgreSQL + Docker + GitHub Actions CI + AWS CDK**.
+This project implements an end-to-end platform to run prompt datasets against multiple models, collect measurable results, and support operational decisions with comparable metrics. It includes the API, async execution, an internal admin panel, a dashboard, infrastructure as code, and documented technical decisions.
+
+**Stack:** FastAPI (data plane) + Django Admin (internal ops panel) + React/TypeScript dashboard + PostgreSQL + Docker + GitHub Actions CI + AWS CDK.
 
 ## What it does
 
@@ -256,9 +258,9 @@ npx cdk deploy --all
 
 > Notes: the compute stack uses a container image built from `../backend` and injects DB settings as env/secrets. In production, compose the full `DATABASE_URL` from Secrets Manager and restrict CORS/origins.
 
-## Design decisions (interview-ready)
+## Design decisions (documented)
 
-See [`docs/adr/decisions.md`](docs/adr/decisions.md) for short answers to:
+See [`docs/adr/decisions.md`](docs/adr/decisions.md) for documented rationale and trade-offs:
 - Why FastAPI for the API and Django Admin for the panel?
 - How retries/backoff/idempotency are handled for external LLM calls?
 - Why p95 (and not only average)?
