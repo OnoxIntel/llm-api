@@ -53,29 +53,48 @@ Comparing LLM outputs across models often ends up in ad-hoc scripts: prompts are
 
 ## Architecture
 
+### Runtime flow
+
 ```mermaid
 flowchart LR
-    U[User] --> FE[React + TypeScript Dashboard]
-    U --> ADM[Django Admin /admin]
+    U[User] --> FE[React dashboard]
+    U --> ADM[Django Admin]
 
     FE -->|REST + X-API-Key| API[FastAPI]
     ADM -->|ORM| DB[(PostgreSQL)]
     API -->|SQLAlchemy| DB
 
-    API --> Q[Background task]
-    Q --> LLM[LLM client]
-    LLM --> MOCK[Mock provider]
-    LLM --> OAI[OpenAI API]
-    LLM --> ANT[Anthropic API]
+    API -->|create run| W[Background worker]
+    W --> C[LLM client]
+    C --> M[Mock provider]
+    C --> O[OpenAI API]
+    C --> A[Anthropic API]
+    W -->|results + metrics| DB
+```
 
-    Q --> METRICS["Metrics engine<br/>avg/p50/p95, tokens, cost, exact match"]
-    METRICS --> DB
+### AWS infrastructure (CDK)
 
-    subgraph AWS_CDK["AWS CDK (infra)"]
-      VPC["NetworkStack<br/>VPC/Subnets"] --> RDS["DataStack<br/>RDS PostgreSQL"]
-      VPC --> ECS["ComputeStack<br/>ECS Fargate + ALB"]
-      ECS --> CF["FrontendStack<br/>S3 + CloudFront"]
+```mermaid
+flowchart TB
+    subgraph NetworkStack
+      VPC[VPC<br/>public / private / isolated subnets]
     end
+
+    subgraph DataStack
+      RDS[(RDS PostgreSQL<br/>private isolated subnets)]
+    end
+
+    subgraph ComputeStack
+      ALB[Application Load Balancer] --> ECS[ECS Fargate<br/>FastAPI service]
+    end
+
+    subgraph FrontendStack
+      CF[CloudFront] --> S3[(S3 bucket<br/>static frontend)]
+    end
+
+    VPC --> RDS
+    VPC --> ECS
+    ECS -->|DB connection + secrets| RDS
 ```
 
 ## Tech stack
